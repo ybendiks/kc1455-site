@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents } from '../../lib';
+const { upcoming, past } = await getEvents();
+---
+<Base title="Events" description="Upcoming fish fries, banquets, drives and council events in Elizabethtown.">
+  <h1>Events</h1>
+  <p class="lead">Everyone is welcome at our public events. Tap an event for details and to add it to your calendar.</p>
+  <h2>Upcoming</h2>
+  {upcoming.length ? upcoming.map((e) => <EventCard event={e} />) : <p>No upcoming events are posted yet. Check back soon.</p>}
+  {past.length > 0 && (
+    <section class="past">
+      <h2>Past events</h2>
+      {past.slice(0, 12).map((e) => <EventCard event={e} />)}
+    </section>
+  )}
+</Base>

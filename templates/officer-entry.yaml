@@ -1,0 +1,6 @@
+# Example officer entry for src/content/officers.yaml
+- id: grand-knight
+  role: Grand Knight
+  name: John Smith
+  order: 2
+  # photo: john-smith.jpg        # optional, file in public/officers/

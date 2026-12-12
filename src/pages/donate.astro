@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const site = (await getEntry('site', 'settings'))!.data;
+const page = (await getEntry('pages', 'donate'))!;
+const { Content } = await render(page);
+---
+<Base title="Donate" description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  {site.donateLink && (
+    <div class="card soft" style="margin-bottom:1.5rem">
+      <h2 style="margin-top:0">Give online</h2>
+      <p>Secure online giving{site.donateProvider && ` through ${site.donateProvider}`}. Thank you for your generosity.</p>
+      <a class="btn gold" href={site.donateLink}>Give online</a>
+    </div>
+  )}
+  <div class="prose"><Content /></div>
+  <p><a href={`mailto:${site.email}?subject=Donation%20question`}>{site.email}</a></p>
+</Base>

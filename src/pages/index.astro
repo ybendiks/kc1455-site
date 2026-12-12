@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import EventCard from '../components/EventCard.astro';
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import { getEvents } from '../lib';
+import hero from '../assets/hero-officer-installation-2024.jpg';
+
+const site = (await getEntry('site', 'settings'))!.data;
+const home = (await getEntry('pages', 'home'))!;
+const { Content } = await render(home);
+const { upcoming } = await getEvents();
+const next = upcoming.slice(0, 3);
+---
+<Base title="Home" description={home.data.description}>
+  <section class="hero" slot="hero">
+    <Image src={hero} alt="Council 1455 officers at their 2024 installation" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <div class="hero-text"><div class="wrap">
+      <h1>A Catholic brotherhood serving Elizabethtown since 1909</h1>
+      <p>Charity, unity, fraternity and patriotism, at St. James Parish and across Hardin County.</p>
+      <div class="btn-row">
+        <a class="btn gold" href="/join/">Become a Knight</a>
+        <a class="btn ghost" href="/events/">See upcoming events</a>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="two-col">
+    <section>
+      <h2>Upcoming events</h2>
+      {next.length ? next.map((e) => <EventCard event={e} />) : <p>No upcoming events are posted yet. Check back soon.</p>}
+      <p><a href="/events/">All events →</a></p>
+    </section>
+    <aside>
+      <div class="card soft">
+        <h3>Meetings</h3>
+        <p>{site.meetingSchedule}</p>
+        <p>{site.hallName}<br /><a href={site.hallMapLink}>{site.hallAddress}</a></p>
+        <p>{site.meetingNote}</p>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Support our charities</h3>
+        <p>Your gift helps people with disabilities, sick children, and families in Hardin County.</p>
+        <a class="btn" href="/donate/">Ways to give</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="prose">
+    <h2>About our council</h2>
+    <Content />
+    <p><a href="/about/">More about Council 1455 →</a></p>
+  </section>
+</Base>

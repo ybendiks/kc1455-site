@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { today } from '../../lib';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', ({ data }) => !data.draft);
+  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
+}
+const { event } = Astro.props;
+const e = event.data;
+const { Content } = await render(event);
+const opts = { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } as const;
+const dateText = e.repeats ? `${e.repeats}, ${e.date.toLocaleDateString('en-US', opts)} to ${e.endDate?.toLocaleDateString('en-US', opts) ?? ''}` : e.endDate ? `${e.date.toLocaleDateString('en-US', opts)} to ${e.endDate.toLocaleDateString('en-US', opts)}` : e.date.toLocaleDateString('en-US', opts);
+const timeText = [e.startTime, e.endTime].filter(Boolean).join(' to ');
+const isPast = (e.endDate ?? e.date).getTime() < today().getTime();
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([e.location, e.address].filter(Boolean).join(', '))}`;
+---
+<Base title={e.title} description={e.summary}>
+  <p><a href="/events/">← All events</a></p>
+  <h1>{e.title}</h1>
+  {isPast && <p class="note">This event has already taken place.</p>}
+  <div class="card soft">
+    <p><strong>When:</strong> {dateText}{timeText && `, ${timeText}`}</p>
+    <p><strong>Where:</strong> <a href={mapLink}>{e.location}{e.address && `, ${e.address}`}</a></p>
+    {e.cost && <p><strong>Cost:</strong> {e.cost}</p>}
+    <div class="btn-row">
+      {!isPast && <a class="btn gold" href={`/events/${event.id}.ics`}>Add to my calendar</a>}
+      {e.link && <a class="btn ghost" href={e.link}>More information</a>}
+    </div>
+  </div>
+  <div class="prose"><Content /></div>
+  {e.flyer && (e.flyer.endsWith('.pdf')
+    ? <p><a class="btn" href={`/flyers/${e.flyer}`}>Download the flyer (PDF)</a></p>
+    : <img src={`/flyers/${e.flyer}`} alt={`Flyer for ${e.title}`} style="max-width:560px;border-radius:8px;margin-top:1rem" />)}
+</Base>

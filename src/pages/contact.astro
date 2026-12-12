@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+import { getEntry } from 'astro:content';
+const site = (await getEntry('site', 'settings'))!.data;
+---
+<Base title="Contact" description="How to reach Knights of Columbus Council 1455 in Elizabethtown, KY.">
+  <h1>Contact us</h1>
+  <div class="two-col">
+    <div>
+      <p class="lead">Questions about joining, events, or how we can help? Send us a note.</p>
+      <Form subject="Message from kc1455.org" kind="contact" />
+    </div>
+    <aside>
+      <div class="card soft">
+        <h3>Email</h3>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {site.phone && <><h3>Phone</h3><p>{site.phone}</p></>}
+        <h3>Our hall</h3>
+        <p>{site.hallName}<br /><a href={site.hallMapLink}>{site.hallAddress}</a></p>
+        <h3>Meetings</h3>
+        <p>{site.meetingSchedule}</p>
+      </div>
+    </aside>
+  </div>
+</Base>

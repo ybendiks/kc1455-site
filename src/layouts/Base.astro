@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { getEntry, getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import logo from '../assets/kofc-logo.png';
+
+interface Props { title: string; description?: string; }
+const { title, description } = Astro.props;
+const site = (await getEntry('site', 'settings'))!.data;
+const hasNews = (await getCollection('news', ({ data }) => !data.draft)).length > 0;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/events/', label: 'Events' },
+  ...(hasNews ? [{ href: '/news/', label: 'News' }] : []),
+  { href: '/gallery/', label: 'Photos' },
+  { href: '/about/', label: 'About' },
+  { href: '/charities/', label: 'Charities' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/donate/', label: 'Donate' },
+];
+const fullTitle = title === 'Home' ? `${site.councilName} | Elizabethtown, KY` : `${title} | ${site.shortName}, Elizabethtown KY`;
+const desc = description ?? site.tagline;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <Image src={logo} alt="Knights of Columbus emblem" height={64} />
+          <span><strong>{site.councilName}</strong><span>Elizabethtown, Kentucky · Est. 1909</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a class="cta" href="/join/">Join</a>
+        </nav>
+      </div>
+    </header>
+    <slot name="hero" />
+    <main id="main"><div class="wrap"><slot /></div></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <h2>{site.councilName}</h2>
+            <p>{site.parish}<br />{site.hallName}<br /><a href={site.hallMapLink}>{site.hallAddress}</a></p>
+          </div>
+          <div>
+            <h2>Meetings</h2>
+            <p>{site.meetingSchedule}<br />{site.meetingNote}</p>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <><br />{site.phone}</>}
+            {site.facebook && <><br /><a href={site.facebook}>Facebook</a></>}</p>
+            <p><a href="https://www.kykofc.com">Kentucky State Council</a><br /><a href="https://www.kofc.org">Supreme Council</a></p>
+          </div>
+        </div>
+        <p class="small">© {new Date().getFullYear()} {site.councilName}. {site.factsLastConfirmed && `Council details last confirmed ${site.factsLastConfirmed}.`}</p>
+      </div>
+    </footer>
+  </body>
+</html>

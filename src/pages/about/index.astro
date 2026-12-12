@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntry, getCollection, render } from 'astro:content';
+const site = (await getEntry('site', 'settings'))!.data;
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
+const officers = (await getCollection('officers')).filter((o) => o.data.name.trim()).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="About" description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <div class="two-col">
+    <div class="prose"><Content /></div>
+    <aside>
+      <div class="card soft">
+        <h3>Where we meet</h3>
+        <p>{site.meetingSchedule}</p>
+        <p>{site.hallName}<br /><a href={site.hallMapLink}>{site.hallAddress}</a></p>
+        <p>{site.parish}</p>
+      </div>
+      <p style="margin-top:1rem"><a class="btn" href="/about/history/">Our history since 1909</a></p>
+    </aside>
+  </div>
+  <h2>Council officers</h2>
+  {officers.length ? (
+    <ul class="officers">
+      {officers.map((o) => <li><span class="role">{o.data.role}</span><span class="name">{o.data.name}</span></li>)}
+    </ul>
+  ) : (
+    <p class="note">The current officer list is being updated. Questions for the officers can go to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  )}
+</Base>

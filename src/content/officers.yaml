@@ -1,0 +1,63 @@
+# Council officers, shown on the About page.
+# Fill in each name. A role with an empty name is hidden.
+# "order" sets the display order. "photo" is optional: a file name in public/officers/.
+- id: chaplain
+  role: Chaplain
+  name: ""
+  order: 1
+- id: grand-knight
+  role: Grand Knight
+  name: ""
+  order: 2
+- id: deputy-grand-knight
+  role: Deputy Grand Knight
+  name: ""
+  order: 3
+- id: chancellor
+  role: Chancellor
+  name: ""
+  order: 4
+- id: recorder
+  role: Recorder
+  name: ""
+  order: 5
+- id: financial-secretary
+  role: Financial Secretary
+  name: ""
+  order: 6
+- id: treasurer
+  role: Treasurer
+  name: ""
+  order: 7
+- id: lecturer
+  role: Lecturer
+  name: ""
+  order: 8
+- id: advocate
+  role: Advocate
+  name: ""
+  order: 9
+- id: warden
+  role: Warden
+  name: ""
+  order: 10
+- id: inside-guard
+  role: Inside Guard
+  name: ""
+  order: 11
+- id: outside-guard
+  role: Outside Guard
+  name: ""
+  order: 12
+- id: trustee-1
+  role: Trustee (1 year)
+  name: ""
+  order: 13
+- id: trustee-2
+  role: Trustee (2 year)
+  name: ""
+  order: 14
+- id: trustee-3
+  role: Trustee (3 year)
+  name: ""
+  order: 15

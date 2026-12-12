@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+const items = (await getCollection('charities')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(items.map(async (i) => ({ i, Content: (await render(i)).Content })));
+---
+<Base title="Charities" description="The causes Council 1455 supports: the Tootsie Roll Drive, Kosair for Kids, St. James Parish and School, and more.">
+  <h1>Our charities</h1>
+  <p class="lead">What we raise stays close to home. Here are the causes our members work for every year.</p>
+  <div class="grid" style="margin-bottom:1.5rem">
+    {items.map((i) => <a class="card" href={`#${i.id}`} style="text-decoration:none"><h3>{i.data.title}</h3><p style="color:var(--ink)">{i.data.summary}</p></a>)}
+  </div>
+  {rendered.map(({ i, Content }) => (
+    <section id={i.id} class="prose">
+      <h2>{i.data.title}</h2>
+      <Content />
+      {i.data.link && <p><a class="btn ghost" href={i.data.link}>{i.data.linkLabel ?? 'Learn more'}</a></p>}
+    </section>
+  ))}
+  <p class="btn-row"><a class="btn gold" href="/donate/">Support our charities</a></p>
+</Base>

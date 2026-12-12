@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="News" description="News from Knights of Columbus Council 1455.">
+  <h1>News</h1>
+  {posts.length ? posts.map((p) => (
+    <article class="card" style="margin-bottom:1rem">
+      <h3><a href={`/news/${p.id}/`}>{p.data.title}</a></h3>
+      <p class="lead" style="font-size:.95rem">{p.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      <p>{p.data.summary}</p>
+    </article>
+  )) : <p>No news posts yet.</p>}
+</Base>

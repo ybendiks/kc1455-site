@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import { albumPhotos } from '../../lib';
+
+export async function getStaticPaths() {
+  const albums = await getCollection('gallery', ({ data }) => !data.draft);
+  return albums.map((album) => ({ params: { album: album.id }, props: { album } }));
+}
+const { album } = Astro.props;
+const photos = await Promise.all(albumPhotos(album.id).map(async (p) => ({ ...p, full: await getImage({ src: p.image, width: 1800 }) })));
+---
+<Base title={album.data.title} description={album.data.description ?? album.data.title}>
+  <p><a href="/gallery/">← All photo albums</a></p>
+  <h1>{album.data.title}</h1>
+  {album.data.description && <p class="lead">{album.data.description}</p>}
+  <div class="photos">
+    {photos.map((p, i) => (
+      <a href={p.full.src}><Image src={p.image} alt={`${album.data.title}, photo ${i + 1}`} width={440} /></a>
+    ))}
+  </div>
+</Base>

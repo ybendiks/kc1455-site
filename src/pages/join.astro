@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+import { getEntry, render } from 'astro:content';
+const site = (await getEntry('site', 'settings'))!.data;
+const page = (await getEntry('pages', 'join'))!;
+const { Content } = await render(page);
+---
+<Base title="Join" description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <div class="two-col">
+    <div class="prose"><Content /></div>
+    <aside>
+      <div class="card soft">
+        <h3>Ready to start?</h3>
+        <div class="btn-row" style="flex-direction:column;align-items:flex-start">
+          {site.applicationPdf && <a class="btn" href={site.applicationPdf}>Download the application (PDF)</a>}
+          <a class="btn ghost" href={site.supremeJoinLink}>Join online at kofc.org</a>
+        </div>
+        <p style="font-size:.9rem;margin-top:.8rem">Joining online? Ask to be assigned to Council 1455, Elizabethtown.</p>
+      </div>
+    </aside>
+  </div>
+  <h2>Tell us you're interested</h2>
+  <p>Leave your name and how to reach you, and a member will contact you to set up a meeting.</p>
+  <Form subject="Interested in joining Council 1455" kind="join" />
+</Base>

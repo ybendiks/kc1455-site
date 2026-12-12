@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { event: CollectionEntry<'events'>; }
+const { event } = Astro.props;
+const e = event.data;
+const opts = { timeZone: 'UTC' } as const;
+const m = e.date.toLocaleString('en-US', { ...opts, month: 'short' });
+const d = e.date.toLocaleString('en-US', { ...opts, day: 'numeric' });
+const y = e.date.toLocaleString('en-US', { ...opts, year: 'numeric' });
+const fmt = (dt: Date) => dt.toLocaleDateString('en-US', { ...opts, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const when = [e.repeats ?? (e.endDate ? `${fmt(e.date)} to ${fmt(e.endDate)}` : fmt(e.date)), [e.startTime, e.endTime].filter(Boolean).join(' to ')].filter(Boolean).join(', ');
+---
+<article class="event">
+  <div class="datebox" aria-hidden="true"><span class="m">{m}</span><span class="d">{d}</span><span class="y">{y}</span></div>
+  <div>
+    <h3><a href={`/events/${event.id}/`}>{e.title}</a></h3>
+    <p class="meta">{when}<br />{e.location}{e.address && `, ${e.address}`}{e.cost && ` · ${e.cost}`}</p>
+    <p>{e.summary}</p>
+  </div>
+</article>

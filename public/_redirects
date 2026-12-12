@@ -1,0 +1,24 @@
+# Old WordPress addresses -> new pages (Cloudflare Pages format)
+/home /  301
+/home/ /  301
+/membership /join/  301
+/membership/ /join/  301
+/officers /about/  301
+/officers/ /about/  301
+/history-of-council-1455 /about/history/  301
+/history-of-council-1455/ /about/history/  301
+/who-are-knights-of-columbus /about/  301
+/who-are-knights-of-columbus/ /about/  301
+/annual-tootsie-roll-drive /charities/#01-tootsie-roll-drive  301
+/annual-tootsie-roll-drive/ /charities/#01-tootsie-roll-drive  301
+/brotherhood-banquet /charities/#02-brotherhood-banquet  301
+/brotherhood-banquet/ /charities/#02-brotherhood-banquet  301
+/contact-us /contact/  301
+/contact-us/ /contact/  301
+/kentucky-state-council https://www.kykofc.com  301
+/kentucky-state-council/ https://www.kykofc.com  301
+/supreme-council https://www.kofc.org  301
+/supreme-council/ https://www.kofc.org  301
+/donation-confirmation* /donate/  301
+/donation-failed* /donate/  301
+/donor-dashboard* /donate/  301

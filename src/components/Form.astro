@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+interface Props { subject: string; kind: 'contact' | 'join'; }
+const { subject, kind } = Astro.props;
+const site = (await getEntry('site', 'settings'))!.data;
+const thanks = new URL('/thanks/', Astro.site).toString();
+---
+{site.formAccessKey ? (
+  <form class="form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value={site.formAccessKey} />
+    <input type="hidden" name="subject" value={subject} />
+    <input type="hidden" name="from_name" value="kc1455.org website" />
+    <input type="hidden" name="redirect" value={thanks} />
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+    <label>Your name <input name="name" required autocomplete="name" /></label>
+    <label>Your email <input name="email" type="email" required autocomplete="email" /></label>
+    <label>Phone (optional) <input name="phone" type="tel" autocomplete="tel" /></label>
+    {kind === 'join' && <label>Your parish <input name="parish" /></label>}
+    <label>{kind === 'join' ? 'Anything you would like us to know' : 'Message'} <textarea name="message" required={kind === 'contact'}></textarea></label>
+    <button class="btn gold" type="submit">{kind === 'join' ? "I'm interested" : 'Send message'}</button>
+  </form>
+) : (
+  <p class="note">Email us at <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a> and a member will get back to you.</p>
+)}

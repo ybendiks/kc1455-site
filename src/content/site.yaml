@@ -1,0 +1,29 @@
+# Shared facts used on every page (footer, contact page, join page).
+# Change a value here and it changes everywhere on the site.
+settings:
+  councilName: Knights of Columbus Council 1455
+  shortName: Council 1455
+  tagline: A Catholic brotherhood serving Elizabethtown since 1909
+  email: info@kc1455.org
+  phone: ""
+  hallName: Knights of Columbus Hall
+  # Address from the council's 2009 centennial letters. Confirm and update if needed.
+  hallAddress: 1851 Leitchfield Road, Elizabethtown, KY 42701
+  hallMapLink: https://www.google.com/maps/search/?api=1&query=1851+Leitchfield+Road+Elizabethtown+KY+42701
+  parish: St. James Catholic Church, Elizabethtown
+  # Fill in the regular meeting schedule, for example "Second Tuesday of each month, 7:00 PM".
+  meetingSchedule: Contact us for the current meeting schedule
+  meetingNote: Visitors and men interested in joining are always welcome.
+  # When the facts in this file were last checked by a council officer.
+  factsLastConfirmed: ""
+  facebook: ""
+  # Online giving. Leave empty to hide the "Give online" button.
+  # Paste the link from Zeffy, PayPal or another processor to turn it on.
+  donateLink: ""
+  donateProvider: ""
+  # Web3Forms access key for the contact and join forms (free at web3forms.com,
+  # created with info@kc1455.org). Leave empty and the forms show an email link instead.
+  formAccessKey: ""
+  # Put the PDF in public/files/ and set this to its path, e.g. /files/membership-application.pdf. Empty hides the button.
+  applicationPdf: ""
+  supremeJoinLink: https://www.kofc.org/get-involved/join-kofc/
