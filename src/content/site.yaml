@@ -25,5 +25,5 @@ settings:
   # created with info@kc1455.org). Leave empty and the forms show an email link instead.
   formAccessKey: ""
   # Put the PDF in public/files/ and set this to its path, e.g. /files/membership-application.pdf. Empty hides the button.
-  applicationPdf: ""
+  applicationPdf: /files/membership-application-kc1455.pdf
   supremeJoinLink: https://www.kofc.org/get-involved/join-kofc/
