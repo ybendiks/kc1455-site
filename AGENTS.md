@@ -8,7 +8,7 @@ The site owner and technical contact is **Yuris**. Anything outside the rules be
 
 ## How the site works (for you, not for Mike)
 
-- Built with Astro (static site). Hosted on Cloudflare Pages.
+- Built with Astro (static site). Hosted on Cloudflare Workers (static assets, see `wrangler.jsonc`).
 - Every pull request gets a preview link from Cloudflare. Merging to `main` publishes the live site in about a minute.
 - `npm run build` runs a content check and builds the site. It must pass before you open a pull request.
 
